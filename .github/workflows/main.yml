@@ -1,0 +1,30 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Распаковать проект
+        run: for f in archives/*.zip; do unzip -oq "$f"; done; ls niva-guide | head
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install
+        working-directory: niva-guide
+      - run: node scripts/make-www.mjs
+        working-directory: niva-guide
+      - run: npx cap add android
+        working-directory: niva-guide
+      - run: npx cap sync android
+        working-directory: niva-guide
+      - run: ./gradlew assembleDebug
+        working-directory: niva-guide/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: niva-guide-apk
+          path: niva-guide/android/app/build/outputs/apk/debug/app-debug.apk
