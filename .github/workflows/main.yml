@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Распаковать проект
-        run: for f in archives/*.zip; do unzip -oq "$f"; done; ls niva-guide | head
+        run: for f in *.zip; do unzip -oq "$f"; done; ls niva-guide | head
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
