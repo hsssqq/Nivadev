@@ -1,0 +1,6 @@
+{
+  "appId": "com.niva.guide",
+  "appName": "Нива",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

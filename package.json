@@ -1,0 +1,15 @@
+{
+  "name": "niva-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интерактивное руководство по Chevrolet Niva",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "www": "node scripts/make-www.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
