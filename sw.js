@@ -1,5 +1,5 @@
 // Service worker: оболочка приложения кэшируется сразу, страницы книги — по мере чтения (cache-first).
-const SHELL = "niva-shell-v3";
+const SHELL = "niva-shell-v4";
 const PAGES = "niva-pages-v1";
 const SHELL_FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/specs.js", "js/model3d.js", "vendor/three.module.min.js", "vendor/OrbitControls.js",
   "data/toc.json", "data/pages.json", "data/regulation.json", "data/torque.json", "manifest.webmanifest", "icons/icon.svg"];
